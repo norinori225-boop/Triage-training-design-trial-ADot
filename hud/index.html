@@ -109,15 +109,18 @@ button{font-family:inherit;-webkit-user-select:none;user-select:none;}
 
 /* ===== GAME ===== */
 #sc-game{background:var(--bg);}
-.g-hdr{display:flex;align-items:center;gap:8px;padding:8px 12px;padding-top:calc(8px + env(safe-area-inset-top));background:var(--hdr);color:#fff;flex-wrap:wrap;min-height:50px;position:sticky;top:0;z-index:10;}
+.g-hdr{display:grid;grid-template-columns:auto 27vw auto minmax(0,1fr);align-items:center;gap:6px;padding:8px 12px;padding-top:calc(8px + env(safe-area-inset-top));background:var(--hdr);color:#fff;min-height:50px;position:sticky;top:0;z-index:10;}
+/* ステージ名の列は画面幅に対する固定幅（27vw）。タイマー・スコアの文字数が変わってもステージ名は動かない */
+.g-right{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:baseline;column-gap:6px;row-gap:0;min-width:0;}
 .g-hbtn{padding:6px 11px;border-radius:7px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;font-size:1em;cursor:pointer;}
-.g-stage{font-size:.74em;opacity:.75;flex:1;min-width:60px;}
-.g-timer{font-size:1.6em;font-weight:bold;font-variant-numeric:tabular-nums;min-width:60px;text-align:center;}
+.g-stage{font-size:.74em;opacity:.75;line-height:1.3;min-width:0;}
+.g-stage>span{display:block;}
+.g-timer{font-size:1.6em;font-weight:bold;font-variant-numeric:tabular-nums;min-width:2.6em;text-align:center;white-space:nowrap;}
 .g-timer.danger{color:#FF5252;animation:blink .5s infinite alternate;}
 @keyframes blink{from{opacity:1}to{opacity:.45}}
-.g-score{font-size:.92em;font-weight:bold;color:#FFD54F;min-width:64px;text-align:right;}
-.g-combo{font-size:.74em;opacity:.8;}
-.g-prog{font-size:.74em;opacity:.65;}
+.g-score{font-size:.92em;font-weight:bold;color:#FFD54F;text-align:right;}
+.g-combo{font-size:.74em;opacity:.8;white-space:nowrap;}
+.g-prog{font-size:.74em;opacity:.65;white-space:nowrap;}
 .g-body{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:8px 10px 140px;overflow-y:auto;}
 .patient-card{background:var(--card);border-radius:13px;padding:11px 12px;max-width:600px;width:100%;box-shadow:0 2px 12px rgba(0,0,0,.09);margin-bottom:5px;}
 .pc-hdr{display:flex;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap;}
@@ -129,8 +132,6 @@ button{font-family:inherit;-webkit-user-select:none;user-select:none;}
 .fi{display:flex;flex-direction:column;padding:4px 8px;border-radius:8px;background:#F8F9FA;}
 .fi-lbl{font-size:.68em;font-weight:bold;color:#666;margin-bottom:2px;}
 .fi-val{font-size:.86em;font-weight:bold;color:var(--green);}
-.change-banner{background:linear-gradient(90deg,#E65100,#EF6C00);color:#fff;border-radius:9px;padding:6px 10px;margin-bottom:6px;font-size:.82em;line-height:1.45;}
-.change-banner strong{display:block;font-size:.9em;margin-bottom:1px;opacity:.85;letter-spacing:.06em;}
 .pat-findings{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-bottom:4px;}
 .pat-fi{display:flex;flex-direction:column;padding:3px 8px;border-radius:7px;background:#F1F3F4;}
 .pat-lbl{font-size:.66em;font-weight:bold;color:#555;margin-bottom:2px;}
@@ -183,6 +184,8 @@ button{font-family:inherit;-webkit-user-select:none;user-select:none;}
 .tc-GREEN{background:var(--green);}
 .tc-BLACK{background:#424242;}
 
+/* 幅320px級の端末：モード説明（1行）がボタンからはみ出さないよう少し小さく */
+@media(max-width:340px){.mode-btn{padding-left:7px;padding-right:5px;}.mode-btn small{font-size:.74em;letter-spacing:-.02em;}}
 /* 背の低い端末向け：余白のみさらに圧縮（文字サイズは不変） */
 @media(max-height:660px){
 .title-head{margin-bottom:5px;}
@@ -270,7 +273,7 @@ body{font-family:'Noto Sans JP','Hiragino Kaku Gothic Pro','Meiryo',sans-serif;b
 .g-hdr{background:rgba(2,6,23,.92);border-bottom:1px solid var(--hud-line);box-shadow:0 2px 0 rgba(34,211,238,.25);}
 .g-hbtn{border-radius:0;border:1px solid #7F1D1D;background:rgba(127,29,29,.3);color:#FCA5A5;min-width:40px;}
 .g-stage{color:var(--hud-sub);opacity:1;}
-.g-timer{color:var(--hud-cyan3);font-weight:800;letter-spacing:.04em;}
+.g-timer{color:var(--hud-cyan3);font-weight:800;letter-spacing:.04em;min-width:3.2em;}  /* Orbitron は数字の幅が揃わないので幅を固定 */
 .g-timer.danger{color:#FB7185;}
 .g-score{color:#FDE047;}
 .g-combo{color:var(--hud-orange);opacity:1;font-family:'Orbitron',sans-serif;}
@@ -285,8 +288,6 @@ body{font-family:'Noto Sans JP','Hiragino Kaku Gothic Pro','Meiryo',sans-serif;b
 .fi-val,.pat-val{color:#4ADE80;font-weight:700;}
 .pat-val{font-size:.95em;}
 .anat-box,.vuln-box{background:var(--hud-deep);border:1px solid var(--hud-line);border-left:3px solid #A78BFA;border-radius:0;color:var(--hud-txt);}
-.change-banner{background:#9A3412;border:1px solid var(--hud-orange);border-radius:0;color:#FFEDD5;}
-.change-banner strong{color:#FDBA74;opacity:1;}
 .practice-hint{color:var(--hud-sub);}
 .tag-bar{background:rgba(2,6,23,.94);border-top:1px solid var(--hud-line);box-shadow:0 -2px 0 rgba(34,211,238,.2);}
 .tag-btn{border-radius:0;clip-path:var(--cut2);min-height:58px;}
@@ -521,9 +522,11 @@ START 5: 指示に従えるか（従命反応）？
     <button class="g-hbtn" onclick="confirmQuit()">✕</button>
     <span class="g-stage" id="g-stage">-</span>
     <span class="g-timer" id="g-timer">--:--</span>
-    <span class="g-combo" id="g-combo"></span>
-    <span class="g-score" id="g-score"></span>
-    <span class="g-prog" id="g-prog"></span>
+    <div class="g-right">
+      <span class="g-combo" id="g-combo"></span>
+      <span class="g-score" id="g-score"></span>
+      <span class="g-prog" id="g-prog"></span>
+    </div>
   </div>
   <div class="g-body" id="g-body"></div>
   <div class="tag-bar" id="tag-bar" style="display:none;"></div>
@@ -1143,9 +1146,14 @@ function startGame(){
   }
   GS.startTime=Date.now();
 
-  document.getElementById('g-stage').textContent=GS.mode==='kiroku'
-    ?(t==='pat'?'PAT法':'START法')+' 記載訓練・'+kirokuLevelLabel()
-    :STAGES[si].name;
+  // ステージ名は2段表示（例：1段目 Stage 1／2段目 雑踏事故）
+  const stLines=GS.mode==='kiroku'
+    ?[(t==='pat'?'PAT法':'START法')+' 記載訓練',kirokuLevelLabel()]
+    :STAGES[si].name.split('｜');
+  const stEl=document.getElementById('g-stage');
+  stEl.textContent='';
+  stLines.forEach(x=>{const sp=document.createElement('span');sp.textContent=x;stEl.appendChild(sp);});
+  stEl.title=stLines.join(' ');
   showScreen('sc-game');
   startTimer();
   renderPatient();
@@ -1224,7 +1232,7 @@ function renderPatient(){
     // 受傷機転（判定のPAT第3段階に使う欄をそのまま表示）→ 特記事項（空なら出さない）
     const mech=(s.mechanism||[]).filter(Boolean);
     if(mech.length>0) html+=`<div class="anat-box"><div class="anat-lbl">受傷機転</div>${mech.join('<br>')}</div>`;
-    if(s.changeNote&&String(s.changeNote).trim()) html+=`<div class="change-banner"><strong>特記事項</strong>${s.changeNote}</div>`;
+    if(s.changeNote&&String(s.changeNote).trim()) html+=`<div class="anat-box"><div class="anat-lbl">特記事項</div>${s.changeNote}</div>`;
     const vl=vulnList(p).filter(v=>!v.startsWith('基礎疾患'));
     if(vl.length>0){
       html+=`<div class="vuln-box"><div class="vuln-lbl">要援護者情報</div>${vl.join('、')}</div>`;
