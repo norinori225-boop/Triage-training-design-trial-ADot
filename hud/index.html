@@ -139,6 +139,13 @@ button{font-family:inherit;-webkit-user-select:none;user-select:none;}
 .anat-box,.vuln-box{background:#F1F3F4;border-radius:7px;padding:4px 8px;margin-bottom:4px;font-size:.84em;font-weight:bold;color:var(--green);}
 .anat-lbl,.vuln-lbl{font-size:.66em;font-weight:bold;color:#555;margin-bottom:2px;}
 .practice-hint{font-size:.76em;color:var(--ltxt);text-align:center;}
+/* バイタルの数字と単位の間を少しあける（124 回/分） */
+.unit{margin-left:.3em;}
+/* 傷病者カードの文字：画面の高さに余裕がある端末ほど大きく（タグボタンまでスクロールなしで収まる範囲） */
+.g-body{font-size:var(--card-fs,1em);}
+@media(min-height:700px){#sc-game{--card-fs:1.07em;}}
+@media(min-height:760px){#sc-game{--card-fs:1.14em;}}
+@media(min-height:840px){#sc-game{--card-fs:1.2em;}}
 
 /* タグボタン：画面下部固定 */
 .tag-bar{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:7px 8px calc(8px + env(safe-area-inset-bottom));background:rgba(240,242,245,.97);box-shadow:0 -2px 12px rgba(0,0,0,.15);display:grid;gap:6px;}
@@ -332,6 +339,12 @@ body{font-family:'Noto Sans JP','Hiragino Kaku Gothic Pro','Meiryo',sans-serif;b
 .tag-chip{border-radius:0;}
 .tc-YELLOW{background:#CA8A04;}
 @media print{body,.screen{background:#fff!important;color:#111!important;}}
+
+/* 傷病者カードの文字の拡大段階（HUDは枠が太く縦に長いので、本体より控えめ。タグボタンまでスクロールなしで収まる範囲） */
+@media(min-height:700px){#sc-game{--card-fs:1em;}}
+@media(min-height:740px){#sc-game{--card-fs:1.07em;}}
+@media(min-height:780px){#sc-game{--card-fs:1.12em;}}
+@media(min-height:840px){#sc-game{--card-fs:1.2em;}}
 
 </style>
 </head>
@@ -1242,12 +1255,12 @@ function renderPatient(){
     html+=fi('歩行',p.canWalk?'可能':'不可能');
     html+=fi('自発呼吸',breathingLabel(p.breathing));
     if(p.breathing==='yes'||p.breathing==='afterAirway'){
-      html+=fi('呼吸数',p.respiratoryRate!=null?p.respiratoryRate+'回/分':'—');
+      html+=fi('呼吸数',p.respiratoryRate!=null?p.respiratoryRate+'<span class="unit">回/分</span>':'—');
     }
     if(p.breathing==='yes'){
       html+=fi('橈骨動脈',radialLabel(p.radialPulse));
       html+=fi('皮膚（蒼白・冷汗）',p.paleColdSweat?'あり':'なし');
-      html+=fi('脈拍',p.heartRate+'回/分');
+      html+=fi('脈拍',p.heartRate+'<span class="unit">回/分</span>');
       html+=fi('従命反応',p.followsCommands?'指示に従える':'指示に従えない');
     }
     html+='</div>';
@@ -1299,7 +1312,7 @@ function renderPatient(){
 }
 
 function fi(lbl,val){return `<div class="fi"><div class="fi-lbl">${lbl}</div><div class="fi-val">${val}</div></div>`;}
-function fi2(lbl,val,unit){return `<div class="pat-fi"><div class="pat-lbl">${lbl}</div><div class="pat-val">${val}${unit}</div></div>`;}
+function fi2(lbl,val,unit){return `<div class="pat-fi"><div class="pat-lbl">${lbl}</div><div class="pat-val">${val}${unit?`<span class="unit">${unit}</span>`:''}</div></div>`;}
 function breathingLabel(b){return{yes:'自発呼吸あり',no:'呼吸なし',afterAirway:'気道確保後に呼吸再開',noneAfterAirway:'気道確保後も呼吸なし'}[b]||b;}
 function radialLabel(r){return{normal:'触知可',weak:'触れるが微弱',none:'触知不可'}[r]||r;}
 
